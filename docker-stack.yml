@@ -1,0 +1,20 @@
+services:
+  backend:
+    image: ghcr.io/geritoblends/exploria-backend:latest
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - AULIFY_API_KEY=${AULIFY_API_KEY}
+      - FRONTEND_URL=${FRONTEND_URL}
+      - PORT=${PORT}
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 2
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.exploria-backend.rule=Host(`exploria-backend.frontten.dpdns.org`)"
+        - "traefik.http.services.exploria-backend.loadbalancer.server.port=4000"
+
+networks:
+  traefik-public:
+    external: true
